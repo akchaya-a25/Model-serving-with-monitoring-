@@ -1,0 +1,264 @@
+{
+  "selected_algorithm": "Linear SVM",
+  "search_version": 2,
+  "previously_evaluated_test_set": "The test set was evaluated during the initial comparison (search version 1). Test-set numbers in this run are a second look at the same test set, so they are not an unbiased estimate of performance on unseen email. Neither search used the test set to choose hyperparameters.",
+  "compute": {
+    "cpu_cores_visible": 2,
+    "n_jobs_used": 2,
+    "ram_total_gb": 8.41,
+    "python": "3.13.18",
+    "total_wall_time_s": 960.8,
+    "peak_memory_main_process_mb": 1020.3,
+    "note_memory": "peak memory covers the main process only; joblib workers are not included",
+    "per_algorithm": {
+      "Multinomial Naive Bayes": {
+        "candidates": 18,
+        "cv_fits": 90,
+        "search_time_s": 253.6,
+        "refit_time_s": 9.686,
+        "mean_fit_time_per_candidate_fold_s": 4.604
+      },
+      "Logistic Regression": {
+        "candidates": 24,
+        "cv_fits": 120,
+        "search_time_s": 351.6,
+        "refit_time_s": 10.497,
+        "mean_fit_time_per_candidate_fold_s": 4.928
+      },
+      "Linear SVM": {
+        "candidates": 24,
+        "cv_fits": 120,
+        "search_time_s": 349.3,
+        "refit_time_s": 10.361,
+        "mean_fit_time_per_candidate_fold_s": 4.917
+      }
+    }
+  },
+  "overlap_check": {
+    "train_distinct_bodies": 23491,
+    "test_distinct_bodies": 5878,
+    "shared_bodies_across_splits": 0,
+    "shared_text_across_splits": 0
+  },
+  "algorithms": {
+    "Multinomial Naive Bayes": {
+      "best_params": {
+        "clf__alpha": "0.1",
+        "tfidf__max_features": "100000",
+        "tfidf__ngram_range": "(1, 2)"
+      },
+      "cv": {
+        "macro_f1": {
+          "mean": 0.9896808045119132,
+          "std": 0.0007726467173469427
+        },
+        "accuracy": {
+          "mean": 0.9897055669325047,
+          "std": 0.0007702957653049944
+        },
+        "precision_spam": {
+          "mean": 0.9904959050842562,
+          "std": 0.001128470168195291
+        },
+        "recall_spam": {
+          "mean": 0.9878610507296853,
+          "std": 0.001600071812243525
+        },
+        "f1_spam": {
+          "mean": 0.9891754539732487,
+          "std": 0.0008155710140957549
+        }
+      },
+      "test": {
+        "accuracy": 0.9905501181235234,
+        "precision_spam": 0.9893842887473461,
+        "recall_spam": 0.9907866761162296,
+        "f1_spam": 0.990084985835694,
+        "f1_macro": 0.9905292756386723,
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              3074,
+              30
+            ],
+            [
+              26,
+              2796
+            ]
+          ],
+          "true_negative_ham_as_ham": 3074,
+          "false_positive_ham_as_spam": 30,
+          "false_negative_spam_as_ham": 26,
+          "true_positive_spam_as_spam": 2796
+        }
+      },
+      "per_class_test": {
+        "ham": {
+          "precision": 0.9916129032258064,
+          "recall": 0.9903350515463918,
+          "f1": 0.9909735654416505,
+          "support": 3104
+        },
+        "spam": {
+          "precision": 0.9893842887473461,
+          "recall": 0.9907866761162296,
+          "f1": 0.990084985835694,
+          "support": 2822
+        }
+      },
+      "training_time_s": 9.685525894165039,
+      "prediction_time_s": 1.3982244399999217,
+      "search_time_s": 253.602574032
+    },
+    "Logistic Regression": {
+      "best_params": {
+        "clf__C": "100.0",
+        "tfidf__max_features": "50000",
+        "tfidf__ngram_range": "(1, 2)"
+      },
+      "cv": {
+        "macro_f1": {
+          "mean": 0.9914613141816992,
+          "std": 0.0012851165166967821
+        },
+        "accuracy": {
+          "mean": 0.9914775853337925,
+          "std": 0.001283384119749579
+        },
+        "precision_spam": {
+          "mean": 0.987088533087136,
+          "std": 0.0026670499161093623
+        },
+        "recall_spam": {
+          "mean": 0.9951268232323569,
+          "std": 0.001220851179315497
+        },
+        "f1_spam": {
+          "mean": 0.9910888032966033,
+          "std": 0.0013331435213622018
+        }
+      },
+      "test": {
+        "accuracy": 0.9927438407019912,
+        "precision_spam": 0.9890883491728265,
+        "recall_spam": 0.9957476966690291,
+        "f1_spam": 0.992406851492142,
+        "f1_macro": 0.992729520430188,
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              3073,
+              31
+            ],
+            [
+              12,
+              2810
+            ]
+          ],
+          "true_negative_ham_as_ham": 3073,
+          "false_positive_ham_as_spam": 31,
+          "false_negative_spam_as_ham": 12,
+          "true_positive_spam_as_spam": 2810
+        }
+      },
+      "per_class_test": {
+        "ham": {
+          "precision": 0.9961102106969206,
+          "recall": 0.9900128865979382,
+          "f1": 0.9930521893682339,
+          "support": 3104
+        },
+        "spam": {
+          "precision": 0.9890883491728265,
+          "recall": 0.9957476966690291,
+          "f1": 0.992406851492142,
+          "support": 2822
+        }
+      },
+      "training_time_s": 10.497014045715332,
+      "prediction_time_s": 1.3137937889998739,
+      "search_time_s": 351.59598734900004
+    },
+    "Linear SVM": {
+      "best_params": {
+        "clf__C": "10.0",
+        "tfidf__max_features": "50000",
+        "tfidf__ngram_range": "(1, 2)"
+      },
+      "cv": {
+        "macro_f1": {
+          "mean": 0.9915875993432282,
+          "std": 0.0010719229484609342
+        },
+        "accuracy": {
+          "mean": 0.9916041498126141,
+          "std": 0.0010702009757829068
+        },
+        "precision_spam": {
+          "mean": 0.9878610806592055,
+          "std": 0.0022094392320432376
+        },
+        "recall_spam": {
+          "mean": 0.9945951832562644,
+          "std": 0.0012957364609178811
+        },
+        "f1_spam": {
+          "mean": 0.9912146286936009,
+          "std": 0.0011152569901226855
+        }
+      },
+      "test": {
+        "accuracy": 0.9927438407019912,
+        "precision_spam": 0.9897779344377864,
+        "recall_spam": 0.9950389794472005,
+        "f1_spam": 0.9924014843611946,
+        "f1_macro": 0.9927290806272306,
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              3075,
+              29
+            ],
+            [
+              14,
+              2808
+            ]
+          ],
+          "true_negative_ham_as_ham": 3075,
+          "false_positive_ham_as_spam": 29,
+          "false_negative_spam_as_ham": 14,
+          "true_positive_spam_as_spam": 2808
+        }
+      },
+      "per_class_test": {
+        "ham": {
+          "precision": 0.9954677889284558,
+          "recall": 0.9906572164948454,
+          "f1": 0.9930566768932666,
+          "support": 3104
+        },
+        "spam": {
+          "precision": 0.9897779344377864,
+          "recall": 0.9950389794472005,
+          "f1": 0.9924014843611946,
+          "support": 2822
+        }
+      },
+      "training_time_s": 10.361288070678711,
+      "prediction_time_s": 1.3007053020000967,
+      "search_time_s": 349.25504459299987
+    }
+  }
+}

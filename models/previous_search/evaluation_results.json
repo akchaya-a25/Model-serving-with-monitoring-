@@ -1,0 +1,230 @@
+{
+  "selected_algorithm": "Linear SVM",
+  "overlap_check": {
+    "train_distinct_bodies": 23491,
+    "test_distinct_bodies": 5878,
+    "shared_bodies_across_splits": 0,
+    "shared_text_across_splits": 0
+  },
+  "algorithms": {
+    "Multinomial Naive Bayes": {
+      "best_params": {
+        "clf__alpha": "0.1",
+        "tfidf__max_features": "50000",
+        "tfidf__ngram_range": "(1, 1)"
+      },
+      "cv": {
+        "macro_f1": {
+          "mean": 0.9882008680632902,
+          "std": 0.0012505563356274094
+        },
+        "accuracy": {
+          "mean": 0.9882287736835593,
+          "std": 0.00124797283579199
+        },
+        "precision_spam": {
+          "mean": 0.9886391544473707,
+          "std": 0.0020142206236389067
+        },
+        "recall_spam": {
+          "mean": 0.9866203873943205,
+          "std": 0.0015208881632230206
+        },
+        "f1_spam": {
+          "mean": 0.9876272476500969,
+          "std": 0.0013076024149898825
+        }
+      },
+      "test": {
+        "accuracy": 0.9893688828889639,
+        "precision_spam": 0.9886645412681544,
+        "recall_spam": 0.9890148830616584,
+        "f1_spam": 0.9888396811337467,
+        "f1_macro": 0.9893449251487969,
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              3072,
+              32
+            ],
+            [
+              31,
+              2791
+            ]
+          ],
+          "true_negative_ham_as_ham": 3072,
+          "false_positive_ham_as_spam": 32,
+          "false_negative_spam_as_ham": 31,
+          "true_positive_spam_as_spam": 2791
+        }
+      },
+      "per_class_test": {
+        "ham": {
+          "precision": 0.9900096680631647,
+          "recall": 0.9896907216494846,
+          "f1": 0.9898501691638473,
+          "support": 3104
+        },
+        "spam": {
+          "precision": 0.9886645412681544,
+          "recall": 0.9890148830616584,
+          "f1": 0.9888396811337467,
+          "support": 2822
+        }
+      },
+      "training_time_s": 2.3023078441619873,
+      "prediction_time_s": 0.4759856960001798,
+      "search_time_s": 169.95574370100007
+    },
+    "Logistic Regression": {
+      "best_params": {
+        "clf__C": "10.0",
+        "tfidf__max_features": "50000",
+        "tfidf__ngram_range": "(1, 2)"
+      },
+      "cv": {
+        "macro_f1": {
+          "mean": 0.9907009754024848,
+          "std": 0.0013684114457458568
+        },
+        "accuracy": {
+          "mean": 0.9907181539617147,
+          "std": 0.001366693108814013
+        },
+        "precision_spam": {
+          "mean": 0.9856164533516644,
+          "std": 0.0029058297544979636
+        },
+        "recall_spam": {
+          "mean": 0.9950382100289896,
+          "std": 0.0014117797849667224
+        },
+        "f1_spam": {
+          "mean": 0.9903016378213522,
+          "std": 0.00141788014201699
+        }
+      },
+      "test": {
+        "accuracy": 0.9915626054674317,
+        "precision_spam": 0.9863157894736843,
+        "recall_spam": 0.9961020552799433,
+        "f1_spam": 0.9911847672778561,
+        "f1_macro": 0.9915470761955624,
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              3065,
+              39
+            ],
+            [
+              11,
+              2811
+            ]
+          ],
+          "true_negative_ham_as_ham": 3065,
+          "false_positive_ham_as_spam": 39,
+          "false_negative_spam_as_ham": 11,
+          "true_positive_spam_as_spam": 2811
+        }
+      },
+      "per_class_test": {
+        "ham": {
+          "precision": 0.9964239271781534,
+          "recall": 0.9874355670103093,
+          "f1": 0.9919093851132686,
+          "support": 3104
+        },
+        "spam": {
+          "precision": 0.9863157894736843,
+          "recall": 0.9961020552799433,
+          "f1": 0.9911847672778561,
+          "support": 2822
+        }
+      },
+      "training_time_s": 10.157842636108398,
+      "prediction_time_s": 1.1130662799998845,
+      "search_time_s": 190.69217586499985
+    },
+    "Linear SVM": {
+      "best_params": {
+        "clf__C": "10.0",
+        "tfidf__max_features": "50000",
+        "tfidf__ngram_range": "(1, 2)"
+      },
+      "cv": {
+        "macro_f1": {
+          "mean": 0.9915875993432282,
+          "std": 0.0010719229484609342
+        },
+        "accuracy": {
+          "mean": 0.9916041498126141,
+          "std": 0.0010702009757829068
+        },
+        "precision_spam": {
+          "mean": 0.9878610806592055,
+          "std": 0.0022094392320432376
+        },
+        "recall_spam": {
+          "mean": 0.9945951832562644,
+          "std": 0.0012957364609178811
+        },
+        "f1_spam": {
+          "mean": 0.9912146286936009,
+          "std": 0.0011152569901226855
+        }
+      },
+      "test": {
+        "accuracy": 0.9927438407019912,
+        "precision_spam": 0.9897779344377864,
+        "recall_spam": 0.9950389794472005,
+        "f1_spam": 0.9924014843611946,
+        "f1_macro": 0.9927290806272306,
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              3075,
+              29
+            ],
+            [
+              14,
+              2808
+            ]
+          ],
+          "true_negative_ham_as_ham": 3075,
+          "false_positive_ham_as_spam": 29,
+          "false_negative_spam_as_ham": 14,
+          "true_positive_spam_as_spam": 2808
+        }
+      },
+      "per_class_test": {
+        "ham": {
+          "precision": 0.9954677889284558,
+          "recall": 0.9906572164948454,
+          "f1": 0.9930566768932666,
+          "support": 3104
+        },
+        "spam": {
+          "precision": 0.9897779344377864,
+          "recall": 0.9950389794472005,
+          "f1": 0.9924014843611946,
+          "support": 2822
+        }
+      },
+      "training_time_s": 8.683101654052734,
+      "prediction_time_s": 1.1465038020000975,
+      "search_time_s": 180.84477923500003
+    }
+  }
+}

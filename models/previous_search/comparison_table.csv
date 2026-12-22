@@ -1,0 +1,4 @@
+algorithm,best_params,cv_macro_f1_mean,cv_macro_f1_std,accuracy,precision_spam,recall_spam,f1_spam,f1_macro,training_time_s,prediction_time_s,prediction_time_ms_per_email
+Multinomial Naive Bayes,"{'clf__alpha': '0.1', 'tfidf__max_features': '50000', 'tfidf__ngram_range': '(1, 1)'}",0.9882,0.0013,0.9894,0.9887,0.989,0.9888,0.9893,2.302,0.476,0.0803
+Logistic Regression,"{'clf__C': '10.0', 'tfidf__max_features': '50000', 'tfidf__ngram_range': '(1, 2)'}",0.9907,0.0014,0.9916,0.9863,0.9961,0.9912,0.9915,10.158,1.1131,0.1878
+Linear SVM,"{'clf__C': '10.0', 'tfidf__max_features': '50000', 'tfidf__ngram_range': '(1, 2)'}",0.9916,0.0011,0.9927,0.9898,0.995,0.9924,0.9927,8.683,1.1465,0.1935

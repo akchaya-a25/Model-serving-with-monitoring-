@@ -1,0 +1,132 @@
+{
+  "selected_algorithm": "Linear SVM",
+  "selected_params": {
+    "clf__C": "10.0",
+    "tfidf__max_features": "50000",
+    "tfidf__ngram_range": "(1, 2)"
+  },
+  "selection_rule": "highest mean cross-validated macro_f1 on the training set; test set not used",
+  "selection_metric": "macro_f1",
+  "candidates": {
+    "Multinomial Naive Bayes": {
+      "grid": {
+        "tfidf__ngram_range": [
+          "(1, 1)",
+          "(1, 2)"
+        ],
+        "tfidf__max_features": [
+          "20000",
+          "50000"
+        ],
+        "clf__alpha": [
+          "0.1",
+          "0.5",
+          "1.0"
+        ]
+      }
+    },
+    "Logistic Regression": {
+      "grid": {
+        "tfidf__ngram_range": [
+          "(1, 1)",
+          "(1, 2)"
+        ],
+        "tfidf__max_features": [
+          "20000",
+          "50000"
+        ],
+        "clf__C": [
+          "0.1",
+          "1.0",
+          "10.0"
+        ]
+      }
+    },
+    "Linear SVM": {
+      "grid": {
+        "tfidf__ngram_range": [
+          "(1, 1)",
+          "(1, 2)"
+        ],
+        "tfidf__max_features": [
+          "20000",
+          "50000"
+        ],
+        "clf__C": [
+          "0.1",
+          "1.0",
+          "10.0"
+        ]
+      }
+    }
+  },
+  "fixed_tfidf_settings": {
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lowercase": true
+  },
+  "searched_tfidf_settings": {
+    "ngram_range": [
+      "(1, 1)",
+      "(1, 2)"
+    ],
+    "max_features": [
+      "20000",
+      "50000"
+    ]
+  },
+  "cv": {
+    "folds": 5,
+    "shuffle": true,
+    "stratified": true,
+    "random_state": 42
+  },
+  "positive_label": "spam",
+  "labels": [
+    "ham",
+    "spam"
+  ],
+  "random_state": 42,
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1"
+  },
+  "model_file": "models/spam_model.pkl",
+  "vectorizer_file": "models/tfidf_vectorizer.pkl",
+  "data": {
+    "train": {
+      "name": "train",
+      "rows": 23702,
+      "columns": [
+        "Message ID",
+        "text",
+        "label"
+      ],
+      "label_counts": {
+        "ham": 12416,
+        "spam": 11286
+      },
+      "label_share": {
+        "ham": 0.5238,
+        "spam": 0.4762
+      }
+    },
+    "test": {
+      "name": "test",
+      "rows": 5926,
+      "columns": [
+        "Message ID",
+        "text",
+        "label"
+      ],
+      "label_counts": {
+        "ham": 3104,
+        "spam": 2822
+      },
+      "label_share": {
+        "ham": 0.5238,
+        "spam": 0.4762
+      }
+    }
+  }
+}

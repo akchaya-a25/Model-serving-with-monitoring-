@@ -1,0 +1,173 @@
+{
+  "selected_algorithm": "Linear SVM",
+  "selected_params": {
+    "clf__C": "10.0",
+    "tfidf__max_features": "50000",
+    "tfidf__ngram_range": "(1, 2)"
+  },
+  "selection_rule": "highest mean cross-validated macro_f1 on the training set; test set not used",
+  "selection_metric": "macro_f1",
+  "candidates": {
+    "Multinomial Naive Bayes": {
+      "grid": {
+        "tfidf__ngram_range": [
+          "(1, 1)",
+          "(1, 2)"
+        ],
+        "tfidf__max_features": [
+          "20000",
+          "50000",
+          "100000"
+        ],
+        "clf__alpha": [
+          "0.1",
+          "0.5",
+          "1.0"
+        ]
+      }
+    },
+    "Logistic Regression": {
+      "grid": {
+        "tfidf__ngram_range": [
+          "(1, 1)",
+          "(1, 2)"
+        ],
+        "tfidf__max_features": [
+          "20000",
+          "50000",
+          "100000"
+        ],
+        "clf__C": [
+          "0.1",
+          "1.0",
+          "10.0",
+          "100.0"
+        ]
+      }
+    },
+    "Linear SVM": {
+      "grid": {
+        "tfidf__ngram_range": [
+          "(1, 1)",
+          "(1, 2)"
+        ],
+        "tfidf__max_features": [
+          "20000",
+          "50000",
+          "100000"
+        ],
+        "clf__C": [
+          "0.1",
+          "1.0",
+          "10.0",
+          "100.0"
+        ]
+      }
+    }
+  },
+  "fixed_tfidf_settings": {
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lowercase": true
+  },
+  "searched_tfidf_settings": {
+    "ngram_range": [
+      "(1, 1)",
+      "(1, 2)"
+    ],
+    "max_features": [
+      "20000",
+      "50000",
+      "100000"
+    ]
+  },
+  "cv": {
+    "folds": 5,
+    "shuffle": true,
+    "stratified": true,
+    "random_state": 42
+  },
+  "positive_label": "spam",
+  "labels": [
+    "ham",
+    "spam"
+  ],
+  "random_state": 42,
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1"
+  },
+  "model_file": "models/spam_model.pkl",
+  "vectorizer_file": "models/tfidf_vectorizer.pkl",
+  "data": {
+    "train": {
+      "name": "train",
+      "rows": 23702,
+      "columns": [
+        "Message ID",
+        "text",
+        "label"
+      ],
+      "label_counts": {
+        "ham": 12416,
+        "spam": 11286
+      },
+      "label_share": {
+        "ham": 0.5238,
+        "spam": 0.4762
+      }
+    },
+    "test": {
+      "name": "test",
+      "rows": 5926,
+      "columns": [
+        "Message ID",
+        "text",
+        "label"
+      ],
+      "label_counts": {
+        "ham": 3104,
+        "spam": 2822
+      },
+      "label_share": {
+        "ham": 0.5238,
+        "spam": 0.4762
+      }
+    }
+  },
+  "search_version": 2,
+  "previously_evaluated_test_set": "The test set was evaluated during the initial comparison (search version 1). Test-set numbers in this run are a second look at the same test set, so they are not an unbiased estimate of performance on unseen email. Neither search used the test set to choose hyperparameters.",
+  "previous_search_dir": "models/previous_search",
+  "compute": {
+    "cpu_cores_visible": 2,
+    "n_jobs_used": 2,
+    "ram_total_gb": 8.41,
+    "python": "3.13.18",
+    "total_wall_time_s": 960.8,
+    "peak_memory_main_process_mb": 1020.3,
+    "note_memory": "peak memory covers the main process only; joblib workers are not included",
+    "per_algorithm": {
+      "Multinomial Naive Bayes": {
+        "candidates": 18,
+        "cv_fits": 90,
+        "search_time_s": 253.6,
+        "refit_time_s": 9.686,
+        "mean_fit_time_per_candidate_fold_s": 4.604
+      },
+      "Logistic Regression": {
+        "candidates": 24,
+        "cv_fits": 120,
+        "search_time_s": 351.6,
+        "refit_time_s": 10.497,
+        "mean_fit_time_per_candidate_fold_s": 4.928
+      },
+      "Linear SVM": {
+        "candidates": 24,
+        "cv_fits": 120,
+        "search_time_s": 349.3,
+        "refit_time_s": 10.361,
+        "mean_fit_time_per_candidate_fold_s": 4.917
+      }
+    }
+  }
+}

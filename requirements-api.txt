@@ -1,0 +1,15 @@
+# Runtime requirements for the Docker image (the API only).
+# Same pinned versions as requirements.txt, without test and plotting tools.
+# The model file was pickled with scikit-learn 1.9.1, so keep that version.
+
+scikit-learn==1.9.1
+joblib==1.6.0
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+threadpoolctl==3.7.0
+
+fastapi==0.168.3
+starlette==1.7.0
+uvicorn==0.54.0
+pydantic==2.13.5

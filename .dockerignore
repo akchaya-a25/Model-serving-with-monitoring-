@@ -1,0 +1,29 @@
+# Files the container does not need. Keeping them out makes the image smaller
+# and keeps the dataset and development files out of the image.
+
+# Version control and virtual environments
+.git
+.gitignore
+.venv
+
+# Python caches and test artifacts
+**/__pycache__
+**/*.pyc
+.pytest_cache
+
+# Dataset (large, and not needed to serve predictions)
+dataset/
+
+# Tests and development-only files
+tests/
+monitoring/
+README.md
+requirements.txt
+Dockerfile
+.dockerignore
+
+# Models: exclude everything, then add back only the two frozen files the API loads.
+# The training outputs (figures, CSV/JSON reports, previous search) stay out.
+models/*
+!models/spam_model.pkl
+!models/tfidf_vectorizer.pkl
