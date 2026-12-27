@@ -20,3 +20,4 @@ pydantic==2.13.5
 # Testing (Phase 4 test client)
 httpx==0.29.0
 pytest==9.1.1
+psutil==7.1.3

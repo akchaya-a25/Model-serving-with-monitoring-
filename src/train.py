@@ -18,11 +18,11 @@ Run from the project root:
 import json
 import os
 import platform
-import resource
 import sys
 import time
 from pathlib import Path
 
+import psutil
 import joblib
 import pandas as pd
 import sklearn
@@ -133,21 +133,22 @@ def cv_results_frame(name, search):
 
 
 def compute_resources(searches, run_start):
-    """Record the machine and run costs, measured during this run. Nothing is estimated.
+    """Record the machine and run costs measured during this run."""
 
-    Peak memory is read from the main process only. The joblib worker processes
-    used for the search are not included, and the report says so.
-    """
-    page_size = os.sysconf("SC_PAGE_SIZE")
-    phys_pages = os.sysconf("SC_PHYS_PAGES")
+    process = psutil.Process(os.getpid())
+    memory_mb = process.memory_info().rss / (1024 * 1024)
+
     return {
         "cpu_cores_visible": os.cpu_count(),
         "n_jobs_used": N_JOBS,
-        "ram_total_gb": round(page_size * phys_pages / 1e9, 2),
+        "ram_total_gb": round(psutil.virtual_memory().total / 1e9, 2),
         "python": platform.python_version(),
         "total_wall_time_s": round(time.perf_counter() - run_start, 1),
-        "peak_memory_main_process_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1),
-        "note_memory": "peak memory covers the main process only; joblib workers are not included",
+        "memory_main_process_mb": round(memory_mb, 1),
+        "note_memory": (
+            "Current memory usage covers the main process only; "
+            "joblib worker processes are not included"
+        ),
         "per_algorithm": {
             name: {
                 "candidates": len(search.cv_results_["params"]),
@@ -155,7 +156,8 @@ def compute_resources(searches, run_start):
                 "search_time_s": round(search.search_seconds, 1),
                 "refit_time_s": round(search.refit_time_, 3),
                 "mean_fit_time_per_candidate_fold_s": round(
-                    float(search.cv_results_["mean_fit_time"].mean()), 3),
+                    float(search.cv_results_["mean_fit_time"].mean()), 3
+                ),
             }
             for name, search in searches.items()
         },
